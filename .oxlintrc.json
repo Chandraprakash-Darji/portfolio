@@ -1,14 +1,6 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": [
-    "typescript",
-    "unicorn",
-    "import",
-    "react",
-    "jsdoc",
-    "node",
-    "oxc"
-  ],
+  "plugins": ["typescript", "unicorn", "import", "jsdoc", "node", "oxc"],
   "categories": {
     "correctness": "error",
     "perf": "warn",
@@ -17,18 +9,18 @@
   "rules": {
     "no-unused-vars": "warn",
     "no-console": "off",
-    "react-in-jsx-scope": "off",
     "import/no-unassigned-import": [
       "allow",
       {
         "allow": ["**/*.css"]
       }
-    ]
+    ],
+    "no-underscore-dangle": "off"
   },
   "env": {
     "builtin": true,
     "browser": true,
     "node": true
   },
-  "ignorePatterns": ["dist", ".astro", ".vercel"]
+  "ignorePatterns": ["dist", ".vercel", "scripts/og/vendor"]
 }

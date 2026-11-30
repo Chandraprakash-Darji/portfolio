@@ -1,0 +1,5 @@
+@import 'tailwindcss';
+@import './styles/theme.css';
+@import './styles/globals.css';
+@import './styles/prose.css';
+@import './styles/navbar.css';

@@ -6,8 +6,6 @@
   "tabWidth": 2,
   "importOrder": [
     "^server-only|client-only$",
-    "^react$",
-    "^next(/.*)?$",
     "<THIRD_PARTY_MODULES>",
     "^@repo/(.*)$",
     "^~/(.*)$",
@@ -17,5 +15,13 @@
   "importOrderSortSpecifiers": true,
   "printWidth": 80,
   "sortPackageJson": false,
-  "ignorePatterns": ["bun.lock"]
+  "ignorePatterns": [
+    "bun.lock",
+    "src/content",
+    "public",
+    "*.md",
+    "src/styles",
+    "scripts/og/vendor",
+    "dist"
+  ]
 }

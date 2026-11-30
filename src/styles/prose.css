@@ -1,0 +1,145 @@
+.prose a {
+  text-decoration: none;
+}
+
+.prose > ol > li > :last-child,
+.prose > ul > li > :last-child {
+  margin-bottom: 0;
+}
+.prose > ol > li > :first-child,
+.prose > ul > li > :first-child {
+  margin-top: 0;
+}
+
+.prose blockquote p:first-of-type::before,
+.prose blockquote p:last-of-type::after {
+  content: '';
+}
+
+.prose blockquote {
+  border-style: solid;
+  border-width: 0 0 0 0.25rem;
+  border-image: linear-gradient(to top, #00ff94, #00e0f3, #00c4fd) 1;
+}
+
+.prose hr {
+  border-style: solid;
+  border-width: 0 0 1px 0;
+  border-image: linear-gradient(to right, #00ff9480, #00e0f380, #00c4fd80) 1;
+}
+
+.prose :where(h1, h2, h3, h4) {
+  scroll-margin-top: 100px;
+  position: relative;
+  display: block;
+  margin-right: 0.5rem;
+  width: -moz-fit-content;
+  width: fit-content;
+}
+
+.prose :where(h1, h2, h3, h4) > a {
+  border-bottom: none;
+}
+
+/* #region  /**=========== Hash Anchor =========== */
+.prose :where(h1, h2, h3, h4) > a {
+  @apply inset-y-0 w-full left-0;
+  position: absolute;
+  background-image: none;
+  transition: none;
+}
+
+.prose :where(h1, h2, h3, h4) > a:hover {
+  background-image: linear-gradient(to right, #00ff94, #00e0f3, #00c4fd);
+  background-size: 100% 2px;
+}
+
+.prose :where(h1, h2, h3, h4) > a:hover:after,
+.prose :where(h1, h2, h3, h4) > a:focus:after {
+  visibility: visible;
+}
+
+.prose :where(h1, h2, h3, h4) > a:after {
+  @apply invisible absolute -right-5 top-1/2 -translate-y-1/2 text-lg text-primary;
+  content: '#';
+}
+/* #endregion  /**======== Hash Anchor =========== */
+
+/* .prose pre outranks the typography plugin's own pre colors */
+pre,
+.prose pre {
+  background: hsl(var(--muted));
+  border: 1px solid hsl(var(--border));
+  border-radius: 0;
+  color: hsl(var(--foreground));
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  padding: 0.75rem 1rem;
+
+  /* Shiki emits both themes as variables; pick by the site's theme class */
+  span {
+    color: var(--shiki-light);
+  }
+
+  :is(.dark) & span {
+    color: var(--shiki-dark);
+  }
+
+  code {
+    background: none;
+    color: inherit;
+    font-size: 0.8rem;
+    padding: 0;
+  }
+
+  .hljs-comment,
+  .hljs-quote {
+    color: #616161;
+  }
+
+  .hljs-variable,
+  .hljs-template-variable,
+  .hljs-attribute,
+  .hljs-tag,
+  .hljs-name,
+  .hljs-regexp,
+  .hljs-link,
+  .hljs-name,
+  .hljs-selector-id,
+  .hljs-selector-class {
+    color: #f98181;
+  }
+
+  .hljs-number,
+  .hljs-meta,
+  .hljs-built_in,
+  .hljs-builtin-name,
+  .hljs-literal,
+  .hljs-type,
+  .hljs-params {
+    color: #fbbc88;
+  }
+
+  .hljs-string,
+  .hljs-symbol,
+  .hljs-bullet {
+    color: #b9f18d;
+  }
+
+  .hljs-title,
+  .hljs-section {
+    color: #faf594;
+  }
+
+  .hljs-keyword,
+  .hljs-selector-tag {
+    color: #70cff8;
+  }
+
+  .hljs-emphasis {
+    font-style: italic;
+  }
+
+  .hljs-strong {
+    font-weight: 700;
+  }
+}

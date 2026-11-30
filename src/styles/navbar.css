@@ -1,0 +1,51 @@
+.guide-navbar,
+.guide-footer {
+  width: calc(100% - 40px);
+  max-width: 984px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+@media (max-width: 767px) {
+  .menu {
+    @apply invisible opacity-0;
+  }
+  .menu.is-visible {
+    @apply visible flex flex-col opacity-100;
+    transition: opacity 0.25s cubic-bezier(0.4, 0, 0.2, 1) 0.2s;
+  }
+  .menu-toggle-icon {
+    transition: width 0.1s cubic-bezier(0.4, 0, 0.2, 1) 0.3s;
+  }
+  .menu-toggle.is-active .menu-toggle-icon {
+    @apply w-0;
+    transition: width 0.1s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .menu-toggle-icon:before,
+  .menu-toggle-icon:after {
+    @apply absolute top-0 left-1/2 h-px w-4 origin-center -translate-x-1/2 bg-current;
+    content: '';
+    transition:
+      rotate 0.2s cubic-bezier(0.4, 0, 0.2, 1),
+      margin 0.2s cubic-bezier(0.4, 0, 0.2, 1) 0.2s;
+  }
+  .menu-toggle-icon:before {
+    @apply -mt-1.5;
+  }
+  .menu-toggle-icon:after {
+    @apply mt-1.5;
+  }
+  .menu-toggle.is-active .menu-toggle-icon:before,
+  .menu-toggle.is-active .menu-toggle-icon:after {
+    @apply mt-0;
+    transition:
+      margin 0.2s cubic-bezier(0.4, 0, 0.2, 1) 0.1s,
+      rotate 0.2s cubic-bezier(0.4, 0, 0.2, 1) 0.3s;
+  }
+  .menu-toggle.is-active .menu-toggle-icon:before {
+    @apply rotate-45;
+  }
+  .menu-toggle.is-active .menu-toggle-icon:after {
+    @apply -rotate-45;
+  }
+}
