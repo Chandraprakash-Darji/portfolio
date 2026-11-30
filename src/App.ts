@@ -9,15 +9,17 @@ import { Navbar } from './components/Navbar.ts';
 import { ThemeProvider } from './components/ThemeProvider.ts';
 import { AboutPage } from './pages/AboutPage.ts';
 import { ContactPage } from './pages/ContactPage.ts';
-import { FramesPage } from './pages/FramesPage.ts';
 import { HomePage } from './pages/HomePage.ts';
 import { NotFoundPage } from './pages/NotFoundPage.ts';
-import { LearnPage } from './pages/LearnPage.ts';
-import { LessonPage } from './pages/LessonPage.ts';
-import { PostPage } from './pages/PostPage.ts';
 import { PrivacyPage } from './pages/PrivacyPage.ts';
-import { ProjectPage } from './pages/ProjectPage.ts';
 import { ProjectsPage, SnippetsPage, WritingPage } from './pages/ListPages.ts';
+import {
+  FramesPage,
+  LearnPage,
+  LessonPage,
+  PostPage,
+  ProjectPage,
+} from './pages/lazy.ts';
 import { AppRoute } from './routes.ts';
 import { siteConfig } from './site.config.ts';
 
