@@ -1,5 +1,7 @@
 import type { Html } from '@effect/ui/html';
 
+import { brand, stroke } from './icon-data.ts';
+
 type Paint = 'stroke' | 'fill';
 
 const svg = <M>(h: Html.H<M>, className: string, paint: Paint) =>
@@ -75,3 +77,45 @@ export const Brand = <M>(
   name: BrandIcon,
   className = 'h-4 w-4',
 ) => svg(h, className, 'fill').children(h.path.attr('d', paths[name]));
+
+export type IconName = keyof typeof stroke | keyof typeof brand;
+
+/** An icon from icon-data.ts: brand glyphs are filled, the rest are 24px strokes. */
+export const Icon = <M>(h: Html.H<M>, name: IconName, size = 'size-3.5') => {
+  const base = h.svg
+    .attr('viewBox', '0 0 24 24')
+    .attr('aria-hidden', 'true')
+    .class(size);
+  const glyph = brand[name];
+  if (glyph !== undefined) {
+    return base
+      .attr('fill', 'currentColor')
+      .children(
+        glyph.map(({ d, evenodd }) =>
+          h.path.attrs(
+            evenodd
+              ? { d, 'fill-rule': 'evenodd', 'clip-rule': 'evenodd' }
+              : { d },
+          ),
+        ),
+      );
+  }
+  return base
+    .attrs({
+      fill: 'none',
+      stroke: 'currentColor',
+      'stroke-width': '2',
+      'stroke-linecap': 'round',
+      'stroke-linejoin': 'round',
+    })
+    .children(
+      (stroke[name] ?? []).map(([tag, attrs]) =>
+        (
+          h as unknown as Record<
+            string,
+            { attrs(a: Record<string, string>): never }
+          >
+        )[tag]!.attrs(attrs),
+      ),
+    );
+};

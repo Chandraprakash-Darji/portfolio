@@ -1,0 +1,129 @@
+/* Look for the @ui-sdk/web parts: sharp corners, site colour tokens. */
+[data-slot='menu-content'],
+[data-slot='tooltip-content'],
+[data-slot='toast'] {
+  border: 1px solid hsl(var(--border));
+  border-radius: 0;
+  background: hsl(var(--popover));
+  color: hsl(var(--popover-foreground));
+  box-shadow:
+    0 10px 15px -3px rgb(0 0 0 / 0.1),
+    0 4px 6px -4px rgb(0 0 0 / 0.1);
+}
+
+[data-slot='menu-content'] {
+  margin: 0;
+  padding: 0.25rem 0;
+  width: fit-content;
+}
+
+[data-slot='tooltip-content'] {
+  padding: 0.25rem 0.5rem;
+  font-size: 10px;
+  line-height: 1.25;
+  white-space: nowrap;
+  color: hsl(var(--muted-foreground));
+}
+
+[data-slot='toast'] {
+  padding: 0.5rem 0.75rem;
+  font-size: 0.75rem;
+}
+
+/* Command bar */
+[data-slot='dialog-backdrop'].command-backdrop {
+  position: fixed;
+  inset: 0;
+  background: hsl(var(--background) / 0.8);
+}
+
+[data-slot='dialog-content'].command-dialog {
+  position: fixed;
+  left: 50%;
+  top: 15vh;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 32rem;
+  margin: 0;
+  padding: 0;
+  border: 1px solid hsl(var(--border));
+  border-radius: 0;
+  background: hsl(var(--background));
+  color: hsl(var(--foreground));
+  outline: none;
+}
+
+[data-slot='command-input'] {
+  display: block;
+  width: 100%;
+  border: none;
+  border-bottom: 1px solid hsl(var(--border));
+  background: transparent;
+  padding: 0.75rem 1rem;
+  font-family: var(--font-geist), ui-monospace, monospace;
+  font-size: 0.875rem;
+  color: hsl(var(--foreground));
+  outline: none;
+}
+
+[data-slot='command-input']::placeholder {
+  color: hsl(var(--muted-foreground) / 0.6);
+}
+
+[data-slot='command-list'] {
+  display: block;
+  max-height: 60vh;
+  overflow-y: auto;
+}
+
+[data-slot='command-empty']:not(:empty) {
+  padding: 0.75rem 1rem;
+  font-family: var(--font-geist), ui-monospace, monospace;
+  font-size: 0.75rem;
+  color: hsl(var(--muted-foreground));
+}
+
+[data-slot='command-group-label'] {
+  padding: 0.75rem 1rem 0.25rem;
+  font-family: var(--font-geist), ui-monospace, monospace;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: hsl(var(--muted-foreground));
+}
+
+[data-slot='command-item'] {
+  padding: 0.625rem 1rem;
+  font-family: var(--font-geist), ui-monospace, monospace;
+  font-size: 0.75rem;
+  color: hsl(var(--muted-foreground));
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+}
+
+[data-slot='command-item'][data-highlighted] {
+  background: hsl(var(--muted));
+  color: hsl(var(--foreground));
+}
+
+[data-slot='command-item'] .item-description {
+  font-size: 0.6875rem;
+  color: hsl(var(--muted-foreground) / 0.7);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+[data-slot='command-item'][data-highlighted] .item-description {
+  color: hsl(var(--muted-foreground));
+}
+
+.frame-thumb {
+  width: 48px;
+  height: 36px;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 1px solid hsl(var(--border) / 0.5);
+  image-rendering: auto;
+}

@@ -10,7 +10,12 @@ import { AboutPage } from './pages/AboutPage.ts';
 import { ContactPage } from './pages/ContactPage.ts';
 import { HomePage } from './pages/HomePage.ts';
 import { NotFoundPage } from './pages/NotFoundPage.ts';
+import { LearnPage } from './pages/LearnPage.ts';
+import { LessonPage } from './pages/LessonPage.ts';
+import { PostPage } from './pages/PostPage.ts';
 import { PrivacyPage } from './pages/PrivacyPage.ts';
+import { ProjectPage } from './pages/ProjectPage.ts';
+import { ProjectsPage, SnippetsPage, WritingPage } from './pages/ListPages.ts';
 import { AppRoute } from './routes.ts';
 import { siteConfig } from './site.config.ts';
 
@@ -95,13 +100,15 @@ export const App = Html.component({
               Contact: () => ContactPage(h, { key }),
               Privacy: () => PrivacyPage(h, { key }),
               Frames: () => NotFoundPage(h, { key }),
-              Projects: () => NotFoundPage(h, { key }),
-              Project: () => NotFoundPage(h, { key }),
-              Writing: () => NotFoundPage(h, { key }),
-              Post: () => NotFoundPage(h, { key }),
-              Snippets: () => NotFoundPage(h, { key }),
-              Learn: () => NotFoundPage(h, { key }),
-              Lesson: () => NotFoundPage(h, { key }),
+              Projects: () => ProjectsPage(h, { key }),
+              Project: (r) =>
+                ProjectPage(h, { key, props: { slug: r.params.slug } }),
+              Writing: () => WritingPage(h, { key }),
+              Post: (r) => PostPage(h, { key, props: { slug: r.params.slug } }),
+              Snippets: () => SnippetsPage(h, { key }),
+              Learn: () => LearnPage(h, { key }),
+              Lesson: (r) =>
+                LessonPage(h, { key, props: { slug: r.params.slug } }),
               NotFound: () => NotFoundPage(h, { key }),
             }),
           ),

@@ -47,10 +47,15 @@ export const UnstyledLink = <M, C extends View.Input<M, any>>(
 /** The link style of article prose: dotted underline, gradient text. */
 export const CustomLink = <M, C extends View.Input<M, any>>(
   h: Html.H<M>,
-  options: { readonly href: string; readonly children: C },
+  options: {
+    readonly href: string;
+    readonly attrs?: Readonly<Record<string, string>>;
+    readonly children: C;
+  },
 ) =>
   UnstyledLink(h, {
     href: options.href,
+    ...(options.attrs === undefined ? {} : { attrs: options.attrs }),
     className:
       'animated-underline custom-link inline-flex items-center border-b border-dotted font-medium hover:border-black/0 focus:outline-none focus-visible:ring focus-visible:ring-primary/80',
     children: h.span
