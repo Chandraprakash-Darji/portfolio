@@ -1,7 +1,11 @@
 import { Head } from '@effect/ui';
 import { HtmlHead } from '@effect/ui/html';
 
+import learnCss from '../styles/learn.css?url';
 import { siteConfig } from '../site.config.ts';
+
+/** The Learn pages' stylesheet: linked by them alone, so other pages don't download it. */
+export const learnStyles = HtmlHead.link({ rel: 'stylesheet', href: learnCss });
 
 /** `/og/<name>.webp`, generated at build time by scripts/og.ts. */
 export const ogImage = (name: string) => `${siteConfig.url}/og/${name}.webp`;

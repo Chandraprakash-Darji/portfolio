@@ -5,7 +5,7 @@ import { Schema, Stream } from 'effect';
 import { Icon } from '../components/icons.ts';
 import { Playground } from '../components/Playground.ts';
 import { chapters, glossary, lessons } from '../data/javascript-lessons.ts';
-import { ogImage, pageHead } from '../lib/seo.ts';
+import { learnStyles, ogImage, pageHead } from '../lib/seo.ts';
 
 const LearnMessage = UiSchema.TaggedEnum({
   RestoredLastLesson: { slug: Schema.String },
@@ -55,14 +55,16 @@ export const LearnPage = Html.component({
       }),
     ),
   ],
-  head: () =>
-    pageHead({
+  head: () => [
+    ...pageHead({
       title: 'Learn JavaScript, an interactive guide · JS Recap',
       description:
         'A hands-on JavaScript guide. Explore values, closures, objects, the DOM, prototypes, and async execution.',
       path: '/learn/javascript',
       image: ogImage('learn/javascript'),
     }),
+    learnStyles,
+  ],
   view: (h, { last, query }) => {
     const resume = lessons.find((lesson) => lesson.slug === last);
     const needle = query.trim().toLowerCase();

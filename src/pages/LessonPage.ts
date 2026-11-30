@@ -7,7 +7,7 @@ import { ContentDocument } from '../components/ContentBody.ts';
 import { Icon } from '../components/icons.ts';
 import { Playground, PlaygroundKind } from '../components/Playground.ts';
 import { chapters, lessons } from '../data/javascript-lessons.ts';
-import { ogImage, pageHead } from '../lib/seo.ts';
+import { learnStyles, ogImage, pageHead } from '../lib/seo.ts';
 import { NotFoundContent } from './NotFoundPage.ts';
 
 const demos: Record<string, PlaygroundKind> = {
@@ -77,12 +77,15 @@ export const LessonPage = Html.component({
         noindex: true,
       });
     }
-    return pageHead({
-      title: `${lesson.title} · JS Recap`,
-      description: `${lesson.number} ${lesson.title}, from chapter ${lesson.chapterNumber}: ${lesson.chapter.title}. ${lesson.chapter.summary}`,
-      path: `/learn/javascript/${lesson.slug}`,
-      image: ogImage(`learn/javascript/${lesson.slug}`),
-    });
+    return [
+      ...pageHead({
+        title: `${lesson.title} · JS Recap`,
+        description: `${lesson.number} ${lesson.title}, from chapter ${lesson.chapterNumber}: ${lesson.chapter.title}. ${lesson.chapter.summary}`,
+        path: `/learn/javascript/${lesson.slug}`,
+        image: ogImage(`learn/javascript/${lesson.slug}`),
+      }),
+      learnStyles,
+    ];
   },
   view: (h, { read }) => {
     const index = lessons.findIndex((lesson) => lesson.slug === h.props.slug);
