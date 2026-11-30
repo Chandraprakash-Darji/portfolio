@@ -2,12 +2,14 @@ import { Router, UiSchema } from '@effect/ui';
 import { Html, HtmlHead } from '@effect/ui/html';
 import { Schema } from 'effect';
 
+import { CommandBar } from './components/CommandBar.ts';
 import { Footer } from './components/Footer.ts';
 import { LearnFooter } from './components/LearnFooter.ts';
 import { Navbar } from './components/Navbar.ts';
 import { ThemeProvider } from './components/ThemeProvider.ts';
 import { AboutPage } from './pages/AboutPage.ts';
 import { ContactPage } from './pages/ContactPage.ts';
+import { FramesPage } from './pages/FramesPage.ts';
 import { HomePage } from './pages/HomePage.ts';
 import { NotFoundPage } from './pages/NotFoundPage.ts';
 import { LearnPage } from './pages/LearnPage.ts';
@@ -99,7 +101,8 @@ export const App = Html.component({
               About: () => AboutPage(h, { key }),
               Contact: () => ContactPage(h, { key }),
               Privacy: () => PrivacyPage(h, { key }),
-              Frames: () => NotFoundPage(h, { key }),
+              Frames: (r) =>
+                FramesPage(h, { key, props: { photoId: r.search.photoId } }),
               Projects: () => ProjectsPage(h, { key }),
               Project: (r) =>
                 ProjectPage(h, { key, props: { slug: r.params.slug } }),
@@ -113,6 +116,7 @@ export const App = Html.component({
             }),
           ),
           Footer(h, { wide, ...(wide ? { lead: LearnFooter(h) } : {}) }),
+          CommandBar(h, {}),
         );
       },
     }),

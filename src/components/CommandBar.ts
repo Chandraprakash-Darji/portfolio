@@ -108,9 +108,15 @@ export const CommandBar = Html.component({
     ToggledSearch: ($) =>
       $.model.open
         ? $.evolve({ open: false, query: '', filter: null })
-        : opened($),
+        : $.evolve({ open: true, fetched: true }).run(
+            OpenSearch.make({ fetch: !$.model.fetched }),
+          ),
     ChangedOpen: ($, { open }) =>
-      open ? opened($) : $.evolve({ open: false, query: '', filter: null }),
+      open
+        ? $.evolve({ open: true, fetched: true }).run(
+            OpenSearch.make({ fetch: !$.model.fetched }),
+          )
+        : $.evolve({ open: false, query: '', filter: null }),
     LoadedItems: ($, { items }) => $.evolve({ items }),
     TypedQuery: ($, { query }) => $.evolve({ query }),
     PressedTab: ($) => $.run(PickHighlighted.make()),
@@ -246,9 +252,3 @@ export const CommandBar = Html.component({
     );
   },
 });
-
-function opened($: any) {
-  return $.evolve({ open: true, fetched: true }).run(
-    OpenSearch.make({ fetch: !$.model.fetched }),
-  );
-}

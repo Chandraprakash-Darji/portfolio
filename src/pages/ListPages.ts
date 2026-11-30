@@ -55,15 +55,13 @@ const listPage = (options: {
         image: ogImage(options.og),
       }),
     view: (h) =>
-      h.div
-        .class('layout tui-home space-y-10 py-16')
-        .children(
-          TuiPageHeader(h, {
-            title: options.heading,
-            description: options.subheading,
-          }),
-          BlogCards(h, options.items()),
-        ),
+      h.div.class('layout tui-home space-y-10 py-16').children(
+        TuiPageHeader(h, {
+          title: options.heading,
+          description: options.subheading,
+        }),
+        BlogCards(h, options.items()),
+      ),
   });
 
 export const WritingPage = listPage({

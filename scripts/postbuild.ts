@@ -14,3 +14,6 @@ for (const file of files) {
   writeFileSync(target, file.body);
 }
 console.log(`postbuild: wrote ${files.length} files`);
+
+const { writeOgImages } = await import('./og.ts');
+console.log(`postbuild: wrote ${await writeOgImages(dist)} og images`);

@@ -1,6 +1,6 @@
-import { UiSchema } from '@effect/ui';
+import { Command, Component, UiSchema } from '@effect/ui';
 import { Html } from '@effect/ui/html';
-import { Schema } from 'effect';
+import { Effect, Schema } from 'effect';
 
 import { navLinks } from '../constant.ts';
 import { ThemeProvider } from './ThemeProvider.ts';
@@ -11,7 +11,12 @@ const NavbarMessage = UiSchema.TaggedEnum({
   ClickedSearch: {},
 });
 
-export const OPEN_COMMAND_BAR = 'open-command-bar';
+const OpenCommandBar = Command.make('OpenCommandBar', {}, () =>
+  Effect.sync(() => {
+    document.dispatchEvent(new CustomEvent('open-command-bar'));
+    return Component.noop;
+  }),
+);
 
 export const Navbar = Html.component({
   name: 'Navbar',
@@ -25,7 +30,7 @@ export const Navbar = Html.component({
   update: {
     ClickedMenuToggle: ($) => $.evolve({ menuOpen: (open) => !open }),
     ClickedThemeToggle: ($) => $.send(ThemeProvider, { _tag: 'ToggledTheme' }),
-    ClickedSearch: ($) => $.model,
+    ClickedSearch: ($) => $.run(OpenCommandBar.make()),
   },
   view: (h, model) => {
     const dark = h.reads.theme.theme === 'dark';

@@ -40,28 +40,26 @@ export const TuiPageHeader = <M>(
   options: { readonly title: string; readonly description: string },
 ) =>
   h.section.children(
-    h.div
-      .class('pt-5')
-      .children(
-        h.a
-          .class(
-            'flex w-fit items-center gap-1.5 font-mono text-xs text-muted-foreground transition-colors hover:text-foreground',
-          )
-          .attrs({
-            href: '/',
-            'data-umami-event': 'nav-click',
-            'data-umami-event-link': 'home',
-          })
-          .children(ArrowLeft(h), 'home'),
-        h.h1
-          .class('mt-6 text-2xl font-bold tracking-tight')
-          .children(options.title),
-        h.p
-          .class(
-            'mt-2 font-mono text-xs tracking-widest text-muted-foreground uppercase',
-          )
-          .children(options.description),
-      ),
+    h.div.class('pt-5').children(
+      h.a
+        .class(
+          'flex w-fit items-center gap-1.5 font-mono text-xs text-muted-foreground transition-colors hover:text-foreground',
+        )
+        .attrs({
+          href: '/',
+          'data-umami-event': 'nav-click',
+          'data-umami-event-link': 'home',
+        })
+        .children(ArrowLeft(h), 'home'),
+      h.h1
+        .class('mt-6 text-2xl font-bold tracking-tight')
+        .children(options.title),
+      h.p
+        .class(
+          'mt-2 font-mono text-xs tracking-widest text-muted-foreground uppercase',
+        )
+        .children(options.description),
+    ),
   );
 
 export interface CardItem {

@@ -46,8 +46,13 @@
     "@types/node": "^22.0.0",
     "@types/umami": "^2.10.1",
     "@typescript/native-preview": "^7.0.0-dev.20260527.2",
+    "@vercel/blob": "^2.9.0",
+    "canvaskit-wasm": "^0.42.0",
+    "deterministic-object-hash": "^2.0.2",
+    "entities": "^9.0.0",
     "oxfmt": "^0.52.0",
     "oxlint": "^1.67.0",
+    "sharp": "^0.35.6",
     "tailwindcss": "^4.3.5",
     "vite": "^8.4.0",
     "vitest": "^5.1.2"
