@@ -25,8 +25,27 @@ const hydrate = Effect.gen(function* () {
     state,
   );
   yield* root.adopted;
-  // The @ui-sdk/web elements are about 250 kB: define them once the page is live.
-  yield* Effect.promise(() => import('./components/register.ts'));
+  // The @ui-sdk/web elements are about 230 kB: they only matter once the visitor
+  // reaches for the command bar, a menu or a tooltip, so define them on the
+  // first pointer, key, touch or focus event.
+  yield* Effect.promise(
+    async () =>
+      new Promise<void>((resolve) => {
+        const events = [
+          'pointerover',
+          'pointerdown',
+          'keydown',
+          'touchstart',
+          'focusin',
+        ] as const;
+        const load = () => {
+          for (const event of events) removeEventListener(event, load, true);
+          resolve(import('./components/register.ts').then(() => undefined));
+        };
+        for (const event of events)
+          addEventListener(event, load, { capture: true, passive: true });
+      }),
+  );
   return yield* Effect.never;
 }).pipe(
   Effect.scoped,
