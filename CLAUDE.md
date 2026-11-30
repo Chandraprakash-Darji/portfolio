@@ -5,72 +5,58 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Commands
 
 ```
-bun run dev          # Astro dev server with HMR
-bun run build        # Production build (SSG via Vercel adapter)
-bun run preview      # Preview production build locally
-bun run typecheck    # tsc --noEmit
-bun run lint         # astro check + oxlint
+bun run dev          # Vite dev server: pages render on the server, with HMR
+bun run build        # vite build (client + prerender) then scripts/postbuild.ts
+bun run preview      # serve dist/ locally
+bun run typecheck    # tsgo --noEmit
+bun run lint         # oxlint
 bun run lint:fix     # oxlint --fix + oxfmt
-bun run format       # oxfmt
-bun run format:check # oxfmt --check
-bun test             # vitest
+bun run format       # oxfmt --check
+bun test             # vitest (also runs under bun's runner)
 ```
 
 ## Architecture
 
-Astro 6 SSG site deployed on Vercel. React components are used only as interactive islands (`client:load`) or MDX component overrides. Layout-shell pieces (Navbar, Footer, WritingSection) are `.astro` files.
-
-### Content layer (Astro 6)
-
-Content collections are defined in `src/content.config.ts` using the content layer API — two `glob` loaders for `blog` and `snippets`, both with identical Zod schemas (title, description, publishedAt, categories). Content lives in `src/content/blog/*.mdx` and `src/content/snippets/*.mdx`.
-
-The `writing/[slug].astro` page handles **both** collections — it searches blog then snippets to find the matching entry. The `isSnippet` boolean controls back links, URL paths, and OG image routes.
-
-### Routing
-
-- `/writing` — blog listing; `/writing/:slug` — individual post (handles both blog + snippets)
-- `/snippet` — snippet listing
-- `writing/[slug].md.ts` and `snippet/[slug].md.ts` — serve raw `.md` content via `Content-Type: text/markdown` (used by the PostHeader "Copy Page" button)
-- `og/[...route].ts` — dynamic OG image generation via `astro-og-canvas`
-
-### Component architecture
+An Effect UI app (`@effect/ui`, pinned to a pkg.pr.new commit, plus `effect@^4`) on Vite. No Astro, no React, no JSX: every page and component is an `Html.component({...}).make({...})` or a view function, and views are fluent builders (`h.div.class(...).children(...)`). The Effect UI docs are in `node_modules/@effect/ui/AGENTS.md` and `ai-docs/`; trust them over memory, the API is a public preview. `tsconfig.json` needs `strict` and `exactOptionalPropertyTypes`.
 
 ```
-Astro (.astro)     → layout shell, pages, nav/footer
-React (.tsx)       → interactive islands (client:load) + MDX overrides
-  client:load:       PostHeader, TableOfContents, ReadingProgress
-  MDX override:      Pre (code blocks), CustomLink (links)
-  UI primitives:     Button (CVA, 15 variants), ButtonGroup, icons
+index.html            static head (icons, fonts, Umami, theme script) and the #app marker
+src/entry.server.ts   layerHttp(App), the `prerender` path list, dev-only file routes
+src/entry.client.ts   hydrates with HtmlHydrate; preloads the route's content chunk first
+src/App.ts            root: holds the route, Router.subscription, shell (Navbar, page, Footer, CommandBar)
+src/routes.ts         AppRoute = Route.union({...}); always print links with AppRoute.print
+src/pages/            one component per route; each sets its head with pageHead()
+src/components/       Navbar, Footer, PostHeader, TableOfContents, CommandBar, FramesLightbox...
+src/lib/content/      the content layer (below)
+src/lib/endpoints.ts  rss, sitemaps, robots, search.json, `.md` pages, design.md
+scripts/postbuild.ts  writes those endpoints and the OG images into dist/
+vercel.json           cleanUrls, no trailing slash, /snippet/:slug redirect, headers
 ```
 
-The `PostHeader` toolbar (copy, view-options dropdown, share dropdown, prev/next navigation) is a single React component adapted from fumadocs patterns. It references the raw `.md` endpoint for copying and uses `sonner` for toasts.
+### Rendering
 
-### Dark/light mode
+`HtmlServerVite` (in `vite.config.ts`) renders pages with `layerHttp` in `vite dev` and prerenders every path in `entry.server.ts`'s `prerender` list into `dist/<path>.html` in `vite build`; `/404` becomes `404.html`. A new route needs an `AppRoute` entry, a case in `App.ts`, a `prerender` entry and, when its URL can be missing, a check in `routeExists` (src/lib/routes-content.ts). Internal links are plain `<a href>`: the router intercepts them, except links to files (`.md`, `.xml`), which `UnstyledLink` opens in a new tab because the catch-all route would otherwise swallow them.
 
-CSS custom properties in `globals.css` — `:root` holds light values, `.dark` holds dark values. Tailwind uses `darkMode: 'class'`. The `<html>` element starts with `class="dark"` (dark by default). An inline script in `BaseLayout.astro` reads `localStorage.theme` before paint to prevent flash. The toggle is a minimal button in `Navbar.astro` that flips the `dark` class and persists to localStorage. Giscus comments are loaded dynamically and listen for theme changes via MutationObserver.
+### Content layer
 
-`prose-invert` is toggled via Tailwind's `dark:prose-invert` rather than hardcoded.
+No content collections. `src/content/{blog,snippets,projects}/*.mdx`, `javascript/*.md` and `design.md` are read by `src/lib/content/load.ts`, which validates frontmatter with `effect/Schema` (`schema.ts`). `render.ts` runs unified (remark-gfm, smartypants, rehype-raw, slug, autolink-headings, Shiki with github-light/github-dark as CSS variables) and turns the tree into compact JSON (`HNode`). The Vite plugin `vite.ts` serves it as virtual modules: `virtual:content` (listing metadata, in every page), `virtual:content-bodies` and `virtual:content-body/<kind>/<slug>` (one lazy chunk per document). `components/Prose.ts` draws an `HNode` tree with `h.<tag>`; `components/ContentBody.ts` wraps each document in a `Component.lazy`. Effect UI has no raw-HTML escape hatch, which is why bodies are trees, not strings. `@effect/ui/html/MarkdownVite` was evaluated and not used: it rejects raw HTML and nested frontmatter and cannot highlight at build time.
+
+The posts are plain Markdown plus raw HTML (`<kbd>`, button links). There is no MDX runtime: do not add imports or JSX to a post.
+
+Lessons (`javascript/*.md`) get extra build steps in `lessons.ts`: glossary terms become native popovers, and JS blocks that log cleanly are marked `data-runnable` (run in a worker at build time) and get Run/Reset buttons from `LessonNotes.ts`.
+
+### State and theme
+
+`ThemeProvider` owns the `.dark` class (dark by default; `index.html` applies the saved theme before paint) and the `pixel` easter egg (type "rega"). Readers declare `reads: { theme: ThemeProvider }` and send `ToggledTheme`. The `@ui-sdk/web` custom elements are bound in `components/ui-elements.ts` and defined only in the browser by `components/register.ts`, imported from `entry.client.ts`.
 
 ### Styling
 
-All colors are `hsl(var(--...))` CSS custom properties defined in `globals.css`. The `cn()` utility from `src/lib/utils.ts` merges Tailwind classes with `clsx` + `tailwind-merge`. Prose/content styles for rendered MDX live in `prosemirror.css` (despite the name — it covers code blocks, blockquotes, heading anchors, etc., not just ProseMirror).
+Tailwind v4 via `@tailwindcss/vite`. `src/styles.css` imports `styles/theme.css` (`@theme`, fonts, `.dark` variant), `globals.css` (the hsl CSS variables and base styles), `prose.css`, `navbar.css`, `ui-sdk.css` and `learn.css`. All colors are `hsl(var(--...))`. Geist is self-hosted from `public/fonts`.
 
-### Assets
+### Endpoints and deploy
 
-Blog post assets follow the pattern `/public/writing/{slug}/...`. Each post's SVGs, images, etc. live in its own directory under that path.
-
-### MDX processing
-
-`astro.config.mjs` configures: `remark-gfm` (tables, strikethrough), `rehype-slug` + `rehype-autolink-headings` (heading IDs and anchors), and Shiki with `poimandres` theme for syntax highlighting. The `<Content />` component is rendered with custom overrides: `{ pre: Pre, a: CustomLink }`.
+`.md` pages, `rss.xml`, `sitemap-index.xml` + `sitemap-0.xml`, `robots.txt`, `search.json`, `design.md` and `index.md` are generated by `scripts/postbuild.ts` from `src/lib/endpoints.ts` (the dev server answers the same paths). OG images come from `scripts/og.ts` (vendored canvaskit generator in `scripts/og/vendor`). Vercel serves `dist/` as static files (`vercel.json`); the markdown negotiation for `Accept: text/markdown` on `/` is a redirect to `/index.md`.
 
 ### Integrations
 
-- **Umami analytics**: Custom tracking via `window.umami.track()` in `src/lib/analytics.ts`. `UnstyledLink` accepts a `trackEventTag` prop that fires on click.
-- **Giscus comments**: Loaded dynamically in `writing/[slug].astro` with theme that follows light/dark mode.
-- **RSS**: Blog posts only, sorted by `publishedAt` desc. Linked in `<head>` and footer.
-- **Sitemap**: Custom pages include `.md` endpoint URLs for all blog/snippet posts for SEO.
-- **OG images**: Generated at build time for every page and post via `astro-og-canvas`.
-
-### Site config
-
-`src/site.config.ts` exports `siteConfig` with url, title, description, and author info. The URL is `https://www.elregaldo.com`.
+Umami: the script is in `index.html`; clicks use `data-umami-event*` attributes, code uses `trackEvent` from `src/lib/analytics.ts`. Giscus comments: `components/Comments.ts` (a mount that lazy-loads the script and follows the theme). Site config: `src/site.config.ts` (URL `https://www.elregaldo.com`).

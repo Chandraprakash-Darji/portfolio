@@ -15,7 +15,8 @@
         "allow": ["**/*.css"]
       }
     ],
-    "no-underscore-dangle": "off"
+    "no-underscore-dangle": "off",
+    "oxc/no-map-spread": "off"
   },
   "env": {
     "builtin": true,

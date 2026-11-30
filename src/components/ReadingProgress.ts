@@ -6,7 +6,7 @@ const ReadingProgressMessage = UiSchema.TaggedEnum({
   Scrolled: { completion: Schema.Number },
 });
 
-const completion = () => {
+const measure = () => {
   const scrollHeight = document.body.scrollHeight - window.innerHeight;
   return scrollHeight
     ? Number((window.scrollY / scrollHeight).toFixed(2)) * 100
@@ -25,7 +25,7 @@ export const ReadingProgress = Html.component({
       'scroll',
       Stream.suspend(() => Stream.fromEventListener(window, 'scroll')).pipe(
         Stream.map(() =>
-          ReadingProgressMessage.Scrolled({ completion: completion() }),
+          ReadingProgressMessage.Scrolled({ completion: measure() }),
         ),
       ),
     ),

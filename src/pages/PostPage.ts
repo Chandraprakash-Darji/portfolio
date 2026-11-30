@@ -1,6 +1,7 @@
 import { Html, HtmlHead } from '@effect/ui/html';
 import { Schema } from 'effect';
 
+import type { PostMeta } from '../lib/content/types.ts';
 import { Comments } from '../components/Comments.ts';
 import { ContentDocument } from '../components/ContentBody.ts';
 import { Calendar, Clock, Pencil, ArrowRight } from '../components/icons.ts';
@@ -19,6 +20,9 @@ import {
 import { ogImage, pageHead } from '../lib/seo.ts';
 import { siteConfig } from '../site.config.ts';
 import { NotFoundContent } from './NotFoundPage.ts';
+
+const pick = (p: PostMeta | undefined) =>
+  p === undefined ? null : { slug: p.slug, title: p.title };
 
 export const PostPage = Html.component({
   name: 'PostPage',
@@ -76,9 +80,6 @@ export const PostPage = Html.component({
     const githubUrl = `https://github.com/Chandraprakash-Darji/portfolio/blob/main/src/content/${folder}/${post.slug}.mdx`;
     const project = projectOf(post);
     const related = relatedPosts(post);
-    const pick = (p: typeof previous) =>
-      p === undefined ? null : { slug: p.slug, title: p.title };
-
     return h.div.children(
       ReadingProgress(h, {}),
       h.div.class('mx-auto w-11/12 max-w-2xl py-10').children(

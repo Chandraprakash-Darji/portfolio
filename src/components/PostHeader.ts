@@ -87,6 +87,12 @@ const Share = Command.make(
 const itemClass =
   'flex w-full cursor-pointer items-center gap-2 px-3 py-1.5 text-left text-xs text-muted-foreground transition-colors whitespace-nowrap outline-none data-[highlighted]:bg-muted data-[highlighted]:text-foreground';
 
+const external = (href: string) => ({
+  href,
+  target: '_blank',
+  rel: 'noopener noreferrer',
+});
+
 const enc = (o: Record<string, string>) => new URLSearchParams(o).toString();
 
 export const PostHeader = Html.component({
@@ -180,11 +186,6 @@ export const PostHeader = Html.component({
       },
     ];
     const postUrl = encodeURIComponent(`${siteConfig.url}${p.postPath}`);
-    const external = (href: string) => ({
-      href,
-      target: '_blank',
-      rel: 'noopener noreferrer',
-    });
 
     const menu = (
       label: string,

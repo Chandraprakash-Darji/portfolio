@@ -28,6 +28,9 @@ const readProgress = () => {
   return max > 0 ? Math.min(100, (scrollY / max) * 100) : 100;
 };
 
+const current = (flag: boolean) =>
+  flag ? { 'aria-current': 'page' as const } : {};
+
 export const lessonBySlug = (slug: string) =>
   lessons.find((lesson) => lesson.slug === slug);
 
@@ -88,9 +91,6 @@ export const LessonPage = Html.component({
     const previous = lessons[index - 1];
     const next = lessons[index + 1];
     const demo = demos[lesson.slug];
-    const current = (flag: boolean) =>
-      flag ? { 'aria-current': 'page' as const } : {};
-
     return h.div.class('js-guide').children(
       h.a
         .class('js-skip')

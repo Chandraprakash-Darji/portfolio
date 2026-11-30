@@ -22,7 +22,7 @@ A JavaScript guide built from my [js-recap](https://github.com/Chandraprakash-Da
 
 - **Chapters and sections.** `src/data/javascript-lessons.ts` groups the notes into 7 chapters. Pages are numbered like `3.2 Arrays`.
 - **Runnable examples.** At build time each code block is run in an isolated sandbox. Blocks that print without errors get Run and Reset buttons, and visitors can edit them and see the console output in the browser.
-- **Interactive demos** for the event loop, closures, references, events and prototypes (`src/components/learn/Playground.tsx`).
+- **Interactive demos** for the event loop, closures, references, events and prototypes (`src/components/Playground.ts`).
 - **Glossary.** Terms get popover definitions in the text and a searchable list on the guide page.
 - **Discussion.** Each section has its own comment thread through GitHub Discussions (giscus).
 
@@ -30,9 +30,9 @@ The notes live in this repo now; edit them in `src/content/javascript/` and the 
 
 ## Stack
 
-- [Astro 6](https://astro.build), statically generated and deployed on Vercel
-- React for interactive islands, Tailwind for styling
-- MDX with Shiki, `remark-gfm` and heading anchors
+- [Effect UI](https://github.com/Effect-TS/ui) on Vite, prerendered and deployed on Vercel as static files
+- Tailwind v4 for styling, `@ui-sdk/web` for menus, tooltips and the command bar
+- Markdown rendered at build time with unified, Shiki, `remark-gfm` and heading anchors
 - giscus comments, Umami analytics, RSS, sitemap and generated OG images
 
 ## Development
@@ -41,9 +41,9 @@ Requires [Bun](https://bun.sh).
 
 ```sh
 bun install
-bun run dev        # http://localhost:4321
+bun run dev        # http://localhost:5173
 bun run build      # production build
 bun test           # vitest
-bun run lint       # astro check + oxlint
+bun run lint       # oxlint
 bun run typecheck
 ```
