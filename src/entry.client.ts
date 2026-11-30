@@ -4,7 +4,6 @@ import { Effect } from 'effect';
 
 import { App } from './App.ts';
 import { preloadBody } from './components/ContentBody.ts';
-import './components/register.ts';
 import { bodyKeyOf } from './lib/routes-content.ts';
 import { AppRoute } from './routes.ts';
 
@@ -28,6 +27,8 @@ const hydrate = Effect.gen(function* () {
     state,
   );
   yield* root.adopted;
+  // The @ui-sdk/web elements are about 250 kB: define them once the page is live.
+  yield* Effect.promise(() => import('./components/register.ts'));
   return yield* Effect.never;
 }).pipe(
   Effect.scoped,

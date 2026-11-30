@@ -127,3 +127,11 @@
   border: 1px solid hsl(var(--border) / 0.5);
   image-rendering: auto;
 }
+
+/* Until register.ts defines the elements, keep their popup content out of the page. */
+ui-menu-content:not(:defined),
+ui-tooltip-content:not(:defined),
+ui-dialog-content:not(:defined),
+ui-dialog-backdrop:not(:defined) {
+  display: none;
+}
