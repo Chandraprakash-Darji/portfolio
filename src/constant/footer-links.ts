@@ -2,6 +2,10 @@ export const links = [
   { name: 'contact', href: '/contact' },
   { name: 'privacy', href: '/privacy' },
   {
+    name: 'uses',
+    href: '/uses',
+  },
+  {
     name: 'source code',
     href: 'https://github.com/Chandraprakash-Darji/portfolio',
   },

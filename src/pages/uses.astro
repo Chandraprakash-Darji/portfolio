@@ -1,0 +1,150 @@
+---
+import { readFileSync } from 'node:fs';
+import { Code } from 'astro:components';
+import type { BundledLanguage } from 'shiki';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import TuiPageHeader from '../components/TuiPageHeader.astro';
+
+const base = 'https://www.elregaldo.com/uses';
+
+const configs = [
+  {
+    file: 'tmux-sessionizer',
+    lang: 'bash',
+    dest: '~/.local/bin/tmux-sessionizer',
+    title: 'project switcher',
+    text: 'one key opens fzf over your project folders. pick one and you get a tmux session at the project root, or you jump to it if it already exists. based on ThePrimeagen\'s tmux-sessionizer, with my pane cache and session commands.',
+    after: 'chmod +x ~/.local/bin/tmux-sessionizer',
+  },
+  {
+    file: 'tmux-sessionizer.conf',
+    lang: 'bash',
+    dest: '~/.config/tmux-sessionizer/tmux-sessionizer.conf',
+    title: 'where it looks',
+    text: 'search roots with a depth after the colon. ~/ghq:3 means three levels deep, which is what go-style repo layouts need. keep depth low so fzf never lists node_modules.',
+  },
+  {
+    file: 'tmux.conf',
+    lang: 'bash',
+    dest: '~/.config/tmux/tmux.conf',
+    title: 'tmux',
+    text: 'prefix is ctrl+/, panes move with h j k l, every new window starts in the current directory, and prefix z zooms the other pane. prefix f runs the project switcher.',
+  },
+  {
+    file: 'kitty.conf',
+    lang: 'ini',
+    dest: '~/.config/kitty/kitty.conf',
+    title: 'kitty',
+    text: 'FiraCode Nerd Font, tokyo night, 80% opacity with blur, beam cursor with a trail, new tabs open in the current directory.',
+  },
+  {
+    file: 'starship.toml',
+    lang: 'toml',
+    dest: '~/.config/starship.toml',
+    title: 'starship prompt',
+    text: 'username, full directory, a green $. no git branch, no second line.',
+  },
+].map((c) => ({
+  ...c,
+  lang: c.lang as BundledLanguage,
+  code: readFileSync(`public/uses/${c.file}`, 'utf8').trimEnd(),
+  curl: `curl -fsSL ${base}/${c.file} --create-dirs -o ${c.dest}${c.after ? ` && ${c.after}` : ''}`,
+}));
+
+const stack = [
+  ['ai agent', 'claude'],
+  ['orchestrator', 'grok bot'],
+  ['ade', 't3 code'],
+  ['browser', 'cra'],
+  ['terminal', 'kitty'],
+  ['shell', 'fish, starship, fzf, zoxide'],
+  ['multiplexer', 'tmux'],
+  ['editor', 'neovim (LazyVim)'],
+  ['git', 'lazygit'],
+  ['windows', 'rectangle'],
+  ['dotfiles', 'chezmoi'],
+];
+
+const gear = [
+  ['computer', 'macbook pro, m1 pro, 32gb'],
+  ['phone', 'iphone 17'],
+  ['headphones', 'jbl 770nc'],
+  ['earbuds', 'airpods pro 2'],
+];
+---
+
+<BaseLayout
+  title="Uses: my terminal, tmux and dev setup configs | Chandraprakash Darji"
+  description="the tmux, kitty and starship configs and the tmux-sessionizer project switcher i use every day, each with a one-line curl install."
+  ogImage="uses"
+>
+  <div class="layout tui-home space-y-12 py-16">
+    <TuiPageHeader
+      title="Uses"
+      description="the configs i work in, copy-ready. each one has a curl line."
+    />
+
+    <section class="space-y-3">
+      <ul class="space-y-1 font-mono text-sm">
+        {stack.map(([k, v]) => (
+          <li class="flex gap-4">
+            <span class="w-24 shrink-0 text-muted-foreground">{k}</span>
+            <span>{v}</span>
+          </li>
+        ))}
+      </ul>
+      <ul class="space-y-1 pt-4 font-mono text-sm">
+        {gear.map(([k, v]) => (
+          <li class="flex gap-4">
+            <span class="w-24 shrink-0 text-muted-foreground">{k}</span>
+            <span>{v}</span>
+          </li>
+        ))}
+      </ul>
+      <p class="pt-4 text-sm text-muted-foreground">
+        the rest, including nvim and fish, is in my <a class="underline" href="https://github.com/Chandraprakash-Darji/dotfiles">dotfiles</a>.
+        the thinking behind it is in <a class="underline" href="/writing/my-dev-setup-is-better-than-yours">my dev setup is better than yours</a>.
+      </p>
+    </section>
+
+    {configs.map((c) => (
+      <section class="space-y-3" id={c.file}>
+        <h2 class="text-lg font-medium tracking-tight">{c.title}</h2>
+        <p class="text-sm text-muted-foreground">{c.text}</p>
+        <div class="flex items-center gap-2 border border-border bg-muted/30 px-3 py-2 font-mono text-xs">
+          <code class="min-w-0 flex-1 overflow-x-auto whitespace-nowrap">{c.curl}</code>
+          <button type="button" data-copy={c.curl} class="shrink-0 text-muted-foreground transition-colors hover:text-foreground">copy</button>
+        </div>
+        <details class="group">
+          <summary class="cursor-pointer font-mono text-xs text-muted-foreground hover:text-foreground">
+            {c.file} <span class="group-open:hidden">(show)</span><span class="hidden group-open:inline">(hide)</span>
+          </summary>
+          <div class="relative mt-2">
+            <button type="button" data-copy={c.code} class="absolute right-2 top-2 z-10 font-mono text-xs text-muted-foreground transition-colors hover:text-foreground">copy</button>
+            <div class="max-h-[32rem] overflow-auto text-xs">
+              <Code code={c.code} lang={c.lang} theme="poimandres" />
+            </div>
+          </div>
+        </details>
+      </section>
+    ))}
+
+    <p class="border-t border-border pt-8 font-mono text-xs text-muted-foreground">
+      these are copied from my machine. read a file before you run it. back up your own config first.
+    </p>
+  </div>
+</BaseLayout>
+
+<script>
+  document.addEventListener('click', async (e) => {
+    const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-copy]');
+    if (!btn) return;
+    try {
+      await navigator.clipboard.writeText(btn.dataset.copy ?? '');
+      btn.textContent = 'copied';
+    } catch {
+      btn.textContent = 'failed';
+    }
+    setTimeout(() => (btn.textContent = 'copy'), 1500);
+  });
+</script>

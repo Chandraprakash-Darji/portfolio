@@ -32,6 +32,10 @@ const pages: Record<string, { title: string; description?: string }> = {
     title: 'About',
     description: 'Software systems designer. Architecture, DevOps & distributed systems.',
   },
+  uses: {
+    title: 'Uses',
+    description: 'the terminal, tmux and prompt configs i work in. copy-ready.',
+  },
   frames: {
     title: 'Frames',
     description: 'photos i capture. full quality, no recompression.',
